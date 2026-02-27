@@ -89,9 +89,6 @@ members = [
 exclude = ["examples/target", "crates/eval"]
 resolver = "2"
 
-[profile.release]
-opt-level = 3
-
 [profile.bench]
 opt-level = 3
 
@@ -338,3 +335,6 @@ unexpected_cfgs = { level = "warn", check-cfg = [
   'cfg(sp1_debug_constraints)',
   'cfg(sp1_debug_global_memory)',
 ] }
+
+[profile.release]
+lto = "fat"
